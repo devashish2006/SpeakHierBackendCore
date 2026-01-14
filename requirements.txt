@@ -1,0 +1,52 @@
+# Core Framework
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+pydantic==2.5.3
+pydantic-settings==2.1.0
+websockets==12.0  # WebSocket support for voice streaming
+
+# AI & LLM
+langchain==0.1.4
+langchain-openai==0.0.5
+openai==1.10.0
+tiktoken==0.5.2
+
+# Voice Services
+# OpenAI Whisper STT (included in openai package)
+# ElevenLabs TTS
+elevenlabs==0.2.27
+
+# Vector Database
+qdrant-client==1.7.3
+
+# Graph Database
+neo4j==5.16.0
+
+# Memory Layer
+mem0ai==0.0.8
+
+# Database
+psycopg2-binary==2.9.9
+sqlalchemy==2.0.25
+alembic==1.13.1
+
+# Document Parsing
+PyMuPDF==1.23.21
+pdfplumber==0.10.3
+python-docx==1.1.0
+python-multipart==0.0.6
+
+# NLP (optional structured extraction)
+spacy==3.7.2
+
+# Utilities
+python-dotenv==1.0.1
+httpx==0.26.0
+tenacity==8.2.3
+numpy==1.26.3
+
+# Development
+pytest==7.4.4
+pytest-asyncio==0.23.3
+black==24.1.1
+ruff==0.1.14

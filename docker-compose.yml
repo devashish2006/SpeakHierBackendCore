@@ -1,0 +1,76 @@
+version: '3.8'
+
+services:
+  # Qdrant Vector Database
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: speakhier-qdrant
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_storage:/qdrant/storage
+    environment:
+      - QDRANT__SERVICE__GRPC_PORT=6334
+    restart: unless-stopped
+    networks:
+      - speakhier-network
+
+  # Neo4j Graph Database
+  neo4j:
+    image: neo4j:latest
+    container_name: speakhier-neo4j
+    ports:
+      - "7474:7474"  # HTTP
+      - "7687:7687"  # Bolt
+    volumes:
+      - neo4j_data:/data
+      - neo4j_logs:/logs
+    environment:
+      - NEO4J_AUTH=neo4j/speakhier_password_123
+      - NEO4J_PLUGINS=["apoc"]
+      - NEO4J_dbms_memory_pagecache_size=1G
+      - NEO4J_dbms_memory_heap_max__size=2G
+    restart: unless-stopped
+    networks:
+      - speakhier-network
+
+  # PostgreSQL (for future metadata storage)
+  postgres:
+    image: postgres:15-alpine
+    container_name: speakhier-postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_DB=speakhier
+      - POSTGRES_USER=speakhier
+      - POSTGRES_PASSWORD=speakhier_db_password
+    restart: unless-stopped
+    networks:
+      - speakhier-network
+
+  # Redis (for future session storage)
+  redis:
+    image: redis:7-alpine
+    container_name: speakhier-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+    restart: unless-stopped
+    networks:
+      - speakhier-network
+
+volumes:
+  qdrant_storage:
+  neo4j_data:
+  neo4j_logs:
+  postgres_data:
+  redis_data:
+
+networks:
+  speakhier-network:
+    driver: bridge
